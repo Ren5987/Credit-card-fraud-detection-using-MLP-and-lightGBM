@@ -1,0 +1,11 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+*.pkl
+*.h5
+*.joblib
+dist/
+build/
+Backend and LightGBM code/dataset.csv
