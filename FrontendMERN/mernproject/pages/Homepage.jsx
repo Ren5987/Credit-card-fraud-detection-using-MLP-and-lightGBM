@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 const HomePage = () => {
   const [formData, setFormData] = useState({
-    model_type: "lgbm",          // ✅ model selector
+    model_type: "lgbm",          
     trans_date_trans_time: "",
     amt: "",
     category: "",
@@ -19,12 +19,19 @@ const HomePage = () => {
   const [categories, setCategories] = useState([]);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch("http://127.0.0.1:8000/labels")
-      .then((res) => res.json())
-      .then((data) => setCategories(data.categories))
-      .catch(() => setError("Could not connect to backend. Is FastAPI running?"));
-  }, []);
+    // useEffect(() => {
+    //   fetch("http://127.0.0.1:8000/labels")
+    //     .then((res) => res.json())
+    //     .then((data) => setCategories(data.categories))
+    //     .catch(() => setError("Could not connect to backend. Is FastAPI running?"));
+    // }, []);
+
+    useEffect(() => {
+      fetch(`${import.meta.env.VITE_API_URL}/labels`)
+        .then((res) => res.json())
+        .then((data) => setCategories(data.categories))
+        .catch(() => setError("Could not connect to backend. Is FastAPI running?"));
+    }, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -60,8 +67,14 @@ const HomePage = () => {
       merch_long: parseFloat(formData.merch_long),
     };
 
+    // try {
+    //   const response = await fetch("http://127.0.0.1:8000/predict", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify(payload),
+    //   });
     try {
-      const response = await fetch("http://127.0.0.1:8000/predict", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
