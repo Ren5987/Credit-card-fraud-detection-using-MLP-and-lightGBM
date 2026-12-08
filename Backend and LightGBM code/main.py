@@ -11,12 +11,17 @@ import tensorflow as tf
 
 app = FastAPI()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_methods=["POST", "GET"],
-    allow_headers=["*"],
-)
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=["http://localhost:5173"],
+#     allow_methods=["POST", "GET"],
+#     allow_headers=["*"],
+# )
+
+allow_origins=[
+    "http://localhost:5173",
+    "https://credit-card-fraud-detection-using-m-kohl.vercel.app",
+],
 
 # ── LightGBM ──────────────────────────────────────────────────────────────
 lgbm_model  = joblib.load("saved_models/fraud_model.joblib")
